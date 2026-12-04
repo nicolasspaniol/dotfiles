@@ -10,7 +10,6 @@
     "modules-center": [
         "clock",
         "custom/tomat",
-        "custom/calendar",
     ],
     "modules-right": [
         "pulseaudio",
