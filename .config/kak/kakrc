@@ -20,6 +20,18 @@ plug "postsolar/jump.kak"
 plug "gustavo-hms/luar" config %{
     require-module luar
 }
+plug "AJChapman/kakounicode" ensure config %{
+    set-option global kakounicode_auto_expand false
+    set-option global kakounicode_inline_prefix "\\"
+    set-option global kakounicode_inline_suffix " "
+    set-option global kakounicode_enable_agda false
+    set-option global kakounicode_enable_emoji false
+    set-option global kakounicode_describe_selection false
+} defer kakounicode_db %{
+    evaluate-commands %sh{
+        python3 "$kak_config/scripts/lean-symbols.py" "$kak_config/scripts/lean-symbols.json"
+    }
+}
 plug "anhsirk0/kakoune-themes" theme config %{
     colorscheme ayu-dark
 }
