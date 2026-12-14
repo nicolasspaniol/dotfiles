@@ -14,7 +14,11 @@
     "tps": false,
     "permissions": "prompt"
   },
+  "prompt": {
+    "hints": false
+  },
   "keybinds": {
+    "session.verbosity.cycle": "<leader>v",
     "command.palette.show": "ctrl+shift+p",
     "session.background": "ctrl+shift+b",
     "session.pin.toggle": "ctrl+shift+f",
