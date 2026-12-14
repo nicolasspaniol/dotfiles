@@ -1,0 +1,16 @@
+#!/bin/sh
+
+if [ "$#" -eq 0 ]; then
+    printf 'Usage: proton <verb> [arguments...]\n' >&2
+    exit 2
+fi
+
+steam_dir=${STEAM_COMPAT_CLIENT_INSTALL_PATH:-"$HOME/.local/share/Steam"}
+proton_bin=${PROTON_PATH:-"$steam_dir/steamapps/common/Proton - Experimental/proton"}
+
+export STEAM_COMPAT_CLIENT_INSTALL_PATH="$steam_dir"
+export STEAM_COMPAT_DATA_PATH=${STEAM_COMPAT_DATA_PATH:-"${XDG_DATA_HOME:-"$HOME/.local/share"}/proton"}
+
+mkdir -p "$STEAM_COMPAT_DATA_PATH"
+
+exec "$proton_bin" "$@"
