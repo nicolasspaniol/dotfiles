@@ -36,6 +36,9 @@
 
 !.local/
 !.local/bin/
+!.local/state/
+!.local/state/noctalia/
+!.local/state/noctalia/settings.toml
 
 !tools/
 !tools/**

@@ -22,7 +22,7 @@ input {
 
 gestures {
     hot-corners {
-        off
+        top-left
     }
 }
 
@@ -100,7 +100,7 @@ binds {
     Alt+Return repeat=false { spawn "footclient"; }
     Alt+Escape repeat=false { spawn "footclient" "--title" "floating" "uv" "run" "tools/fzlauncher/fzlauncher"; }
     Alt+Space repeat=false { toggle-overview; }
-    Alt+Backspace repeat=false { spawn "swaylock" "--image" "wallpaper.jpg" "--scaling" "fill"; }
+    Alt+Backspace repeat=false { spawn "noctalia" "msg" "session" "lock"; }
 
     Alt+Shift+Q repeat=false { close-window; }
 
@@ -173,8 +173,8 @@ binds {
     Alt+R       { switch-preset-column-width; }
     Alt+Shift+R { switch-preset-window-height; }
 
-    Alt+F10       repeat=false { spawn ".local/bin/screenshot.sh"; }
-    Alt+Shift+F10 repeat=false { spawn ".local/bin/screenshot_all.sh"; }
+    Alt+F10       repeat=false { spawn "noctalia" "msg" "screenshot-region" "--annotate"; }
+    Alt+Shift+F10 repeat=false { spawn "noctalia" "msg" "screenshot-fullscreen" "all"; }
 
     XF86AudioMute           { spawn "pactl" "set-sink-mute" "@DEFAULT_SINK@" "toggle"; }
 
@@ -215,13 +215,6 @@ window-rule { // Firefox PiP
    open-floating true
 }
 
-window-rule { // Firefox
-   match app-id=r#"firefox$"#
-   background-effect {
-       blur true
-   }
-}
-
 // Make swaybg and waybar both stay in place when I change workspaces
 layer-rule {
     match namespace="^wallpaper$"
@@ -229,6 +222,26 @@ layer-rule {
     match at-startup=true
 
     place-within-backdrop true
+}
+
+// Zero-radius xray background for Noctalia panels: show the wallpaper
+// through their translucency without blurring it or revealing windows.
+blur {
+    passes 0
+    offset 0.0
+    noise 0.0
+    saturation 1.0
+}
+
+layer-rule {
+    match namespace="^noctalia-(panel|attached-panel|annotate)$"
+
+    background-effect {
+        blur true
+        xray true
+        noise 0.0
+        saturation 1.0
+    }
 }
 
 overview {

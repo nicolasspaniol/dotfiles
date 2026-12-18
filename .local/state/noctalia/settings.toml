@@ -1,0 +1,179 @@
+config_version = 20
+
+[bar]
+order = [ "default" ]
+
+    [bar.default]
+    auto_hide_reserve_space = true
+    background_opacity = 0.0
+    end = [ "volume", "brightness", "battery" ]
+    font_family = "JetBrains Mono"
+    font_scale = 1.1499999817460775
+    shadow = false
+    start = [ "network", "bluetooth", "tray" ]
+    widget_spacing = 22
+
+        [bar.default.dead_zone.actions]
+        left = "panel-toggle control-center home"
+        right = "none"
+
+[battery]
+warning_threshold = 15
+
+    [battery.device."/org/freedesktop/UPower/devices/headset_dev_84_AC_60_A6_D1_6B"]
+    warning_threshold = 10
+
+[calendar]
+enabled = true
+
+[control_center]
+hidden_tabs = [ "system", "notifications", "screen-time" ]
+
+    [[control_center.shortcuts]]
+    type = "wifi"
+
+    [[control_center.shortcuts]]
+    type = "bluetooth"
+
+    [[control_center.shortcuts]]
+    type = "nightlight"
+
+    [[control_center.shortcuts]]
+    type = "notification"
+
+    [[control_center.shortcuts]]
+    type = "power_profile"
+
+    [[control_center.shortcuts]]
+    type = "clipboard"
+
+[desktop_widgets]
+enabled = false
+schema_version = 2
+widget_order = [ "desktop-widget-0000000000000001" ]
+
+    [desktop_widgets.grid]
+    cell_size = 16
+    major_interval = 4
+    visible = true
+
+    [desktop_widgets.widget.desktop-widget-0000000000000001]
+    box_height = 144.0
+    box_width = 304.0
+    cx = 184.0
+    cy = 979.0
+    output = "eDP-1"
+    placement_height = 1080.0
+    placement_width = 1920.0
+    rotation = 0.0
+    type = "clock"
+
+[hot_corners.top_left]
+action = "window_switcher"
+
+[location]
+auto_locate = true
+
+[lockscreen]
+blur_intensity = 0.0
+tint_intensity = 0.0
+transition = []
+transition_duration = 100
+wallpaper = "/home/spaniol/wallpaper.jpg"
+
+[lockscreen_widgets]
+schema_version = 2
+widget_order = [ "lockscreen-login-box@eDP-1" ]
+
+    [lockscreen_widgets.grid]
+    cell_size = 16
+    major_interval = 4
+    visible = true
+
+    [lockscreen_widgets.widget."lockscreen-login-box@eDP-1"]
+    box_height = 196.0
+    box_width = 810.0
+    cx = 960.0
+    cy = 898.0
+    output = "eDP-1"
+    placement_height = 1080.0
+    placement_width = 1920.0
+    rotation = 0.0
+    type = "login_box"
+
+        [lockscreen_widgets.widget."lockscreen-login-box@eDP-1".settings]
+        background_color = "surface_container"
+        background_opacity = 0.88
+        background_radius = 12.0
+        center_password_text = false
+        input_opacity = 1.0
+        input_radius = 6.0
+        layout = "regular"
+        show_caps_lock = true
+        show_keyboard_layout = true
+        show_login_button = true
+        show_media = false
+        show_media_controls = false
+        show_password_reveal = true
+        show_session_buttons = true
+        show_unlock_hint = true
+        show_weather = false
+
+[notification]
+background_opacity = 0.5999999865889549
+position = "top_center"
+show_progress_bar = false
+
+[plugins]
+enabled = []
+
+[shell]
+corner_radius_scale = 0.5000000074505806
+font_family = "JetBrains Mono"
+panel_anchor_bar = "default"
+popup_shadows = false
+
+    [shell.panel]
+    open_near_click_control_center = true
+    shadow = false
+    transparency_mode = "glass"
+
+    [shell.screenshot]
+    append_mode_suffix = false
+    copy_to_clipboard = true
+    directory = "~/Pictures/Screenshots"
+    filename_pattern = "Screenshot-%Y%m%d-%H%M%S"
+    skip_annotate_on_copy_save = true
+
+[system.monitor]
+enabled = false
+
+[theme]
+builtin = "Ayu"
+community_palette = "One"
+mode = "dark"
+wallpaper_scheme = "m3-content"
+
+    [theme.templates]
+    community_ids = [ "fastfetch" ]
+
+[wallpaper]
+enabled = false
+
+    [wallpaper.default]
+    path = "/usr/share/noctalia/assets/noctalia-wallpaper.png"
+
+    [wallpaper.last]
+    path = "/usr/share/noctalia/assets/noctalia-wallpaper.png"
+
+[widget.audio_visualizer]
+color_1 = "on_surface"
+color_2 = "on_surface"
+mirrored = false
+width = 100
+
+[widget.bluetooth]
+show_label = true
+
+[widget.clock]
+tooltip_format = "{:%d/%m/%Y}"
